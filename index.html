@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para alguien muy especial ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        overflow-y: auto;
+        font-family: Arial;
+        background: linear-gradient(to top, #ff758c, #ff7eb3);
+        text-align: center;
+        color: white;
+    }
+
+    h1 {
+        margin-top: 80px;
+        font-size: 45px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        background-color: #ff4d6d;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+
+    #poema {
+        margin: 40px auto;
+        width: 70%;
+        background: rgba(255,255,255,0.9);
+        color: #333;
+        padding: 20px;
+        border-radius: 15px;
+        white-space: pre-line;
+        display: none;
+        text-align: left;
+    }
+
+    #fotos {
+        display: none;
+        margin-top: 30px;
+    }
+
+    #fotos img {
+        width: 200px;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 20px;
+        margin: 10px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        transition: transform 0.3s;
+    }
+
+    #fotos img:hover {
+        transform: scale(1.1);
+    }
+
+    #spotify {
+        margin-top: 30px;
+    }
+
+    .corazon {
+        position: absolute;
+        animation: flotar 6s linear infinite;
+    }
+
+    @keyframes flotar {
+        0% { transform: translateY(100vh); opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Para ti, Mariangel ❤️</h1>
+<p>Esto se siente mejor con música... 🎵</p>
+
+<button onclick="iniciar()">Descúbrelo</button>
+
+<!-- 🎵 Spotify visible -->
+<div id="spotify">
+    <iframe style="border-radius:12px" 
+    src="https://open.spotify.com/embed/track/6GAI12FZQOW4lX8GMk0bmP" 
+    width="300" height="152" 
+    frameborder="0" 
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+    </iframe>
+</div>
+
+<!-- 💖 BOTÓN PARA INICIAR POEMA -->
+<div id="botonPoema" style="display:none;">
+    <button onclick="escribir()">💖 Cuando estés lista...</button>
+</div>
+
+<!-- 📸 FOTOS -->
+<div id="fotos">
+    <img src="foto1.jpg" alt="Yo">
+    <img src="foto2.jpg" alt="Ella">
+</div>
+
+<!-- 📜 POEMA -->
+<div id="poema"></div>
+
+<script>
+let texto = `HOLA, MARIANGEL. ¿Cómo estás? 
+
+Espero que te encuentres muy bien.
+
+Sabes, a pesar de que entre los dos hayan kilómetros y kilómetros de distancia, no hay día alguno en el que yo, ANDRÉS ORTIZ, no deje de pensar en ti; a veces más de lo que debería, pero nunca menos. Puede parecerte loco, tal vez un poco descabellado por la manera en que ha pasado todo esto, de la forma en la que uno entró a la vida del otro; así, como si ese hilo rojo que une a los corazones en los libros de amor realmente existiera en esta realidad.
+
+Soy fanático de las letras, pero no de las vacías, sino de aquellas que transmiten un sentimiento, el sentimiento que nace desde el fondo de un universo caótico, creado por una pequeña partícula de amor que, sin lugar a duda, pone en calma las tormentas dentro de mi ser. Los científicos le llaman "equilibrio universal", pero yo quiero llamarlo de muchas maneras, ya que tú tienes todo para poner en calma mi vida. No digo que seas perfecta, pero tienes la esencia necesaria que necesita mi mente para mirarte y sentirte.
+
+Estas letras se componen de lo que soy, de lo que algún día soñé ser y de lo que aún me falta. No tengo miedo a querer, ni mucho menos a quererte, porque he aprendido que el tiempo sí tiene un final, pero lo que siento por ti vivirá para siempre en el universo, en mi universo, en nuestro universo... Permíteme querer, permíteme adorarte, permíteme ser lo que yo quiero ser para ti. Tengo miedo, pero en comparación, mi amor y mi cariño por ti es realmente inmenso.
+
+Hay días en los que quiero y deseo tenerte conmigo, y solo queda plasmarte en el lienzo de mi memoria, disfrutar de un mundo alterno donde estás conmigo, para poder sobrellevar la realidad donde no lo estás. Como te dije antes, el tiempo se acaba, porque llegará el momento donde nuestras almas sean más fuertes que la distancia y llegará el día en el que estemos juntos, por la eternidad.
+
+Con mucho cariño para la persona que leerá estas palabras llenas de nostalgia, pero con un amor genuino.
+
+AUTOR: ANDRÉS ORTIZ
+
+DESDE LA REPÚBLICA DE COLOMBIA
+POPAYÁN - CAUCA, 17-03-2026`;
+
+let i = 0;
+
+function iniciar() {
+    document.getElementById("fotos").style.display = "block";
+    document.getElementById("botonPoema").style.display = "block";
+
+    crearCorazones();
+}
+
+function escribir() {
+    document.getElementById("poema").style.display = "block";
+
+    if (i < texto.length) {
+        let poema = document.getElementById("poema");
+        poema.innerHTML += texto.charAt(i);
+        i++;
+
+        window.scrollTo(0, document.body.scrollHeight);
+
+        setTimeout(escribir, 35);
+    }
+}
+
+function crearCorazones() {
+    setInterval(() => {
+        let corazon = document.createElement("div");
+        corazon.className = "corazon";
+        corazon.innerHTML = "❤️";
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.fontSize = (Math.random() * 20 + 10) + "px";
+        document.body.appendChild(corazon);
+
+        setTimeout(() => corazon.remove(), 6000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
